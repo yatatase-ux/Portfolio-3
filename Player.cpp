@@ -25,10 +25,13 @@ void Player::Draw(const Camera& camera) const
 	view.Draw(model, camera);
 }
 
-void Player::Clear()
+void Player::AutoWalk(bool walk)
 {
+	// キーの代わりに、「右へ進みたい」だけを入れた入力を渡す
 	PlayerInput in;
-	in.right = true;
+	in.right = walk;
 	model.ApplyInput(in);
+
+	// あとは、いつもどおり動かして、アニメーションを進める
 	Update();
 }

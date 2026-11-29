@@ -108,12 +108,20 @@ FloatXYZ MPlayer::Move(const PlayerInput& in)
 			if (in.right) targetSpeedX += maxSpeed;
 		}
 
-		// しゃがんでいるときは、減速をゆるやかにする(少し滑る)
-		const float sDownDir = (isCrouched) ? 0.5f : 1.0f;
-		const float sUpDir = (isCrouched) ? 0.3f : 1.0f;
-		const float step = (targetSpeedX != 0.0f) ? sUP * sUpDir : sDown * sDownDir;
-		const float diffSpeed = targetSpeedX - moveVelo.x;
-		moveVelo.x += std::clamp(diffSpeed, -step, step);
+		if (noInertia)
+		{
+			// 慣性なし:目標の速さにすぐなる(押せばすぐ歩き、離せばすぐ止まる)
+			moveVelo.x = targetSpeedX;
+		}
+		else
+		{
+			// 慣性あり:今までどおり、少しずつ近づける
+			const float sDownDir = (isCrouched) ? 0.5f : 1.0f;
+			const float sUpDir = (isCrouched) ? 0.3f : 1.0f;
+			const float step = (targetSpeedX != 0.0f) ? sUP * sUpDir : sDown * sDownDir;
+			const float diffSpeed = targetSpeedX - moveVelo.x;
+			moveVelo.x += std::clamp(diffSpeed, -step, step);
+		}
 
 		diff.x = moveVelo.x;
 	}

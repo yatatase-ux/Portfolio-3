@@ -18,6 +18,7 @@ VPlayer::VPlayer(GravityDir startGravity)
 	jumpImageSide = LoadGraph("Data/image/Player/player_jump_side.png");
 	jumpImageTop = LoadGraph("Data/image/Player/player_jump_top.png");
 	crouchImage = LoadGraph("Data/image/Player/player_crouch.png");
+	poseImage = LoadGraph("Data/image/Player/player_clear.png");
 }
 
 VPlayer::~VPlayer()
@@ -34,6 +35,7 @@ VPlayer::~VPlayer()
 	DeleteGraph(jumpImageSide);
 	DeleteGraph(jumpImageTop);
 	DeleteGraph(crouchImage);
+	DeleteGraph(poseImage);
 }
 
 void VPlayer::Update(const MPlayer& model)
@@ -139,13 +141,20 @@ void VPlayer::Draw(const MPlayer& model, const Camera& camera) const
 			model.IsOnGround() ? WALK_SIDE_INFO : JUMP_SIDE_INFO;
 		const double size = model.IsOnGround() ? 0.16 : 0.20;
 
-		if (graAnim)
+		if (isPose)
+			// ポーズ中は、ほかのどの絵よりも優先する(正面を向いた絵なので、左右反転はしない)
+			DrawSideSprite(poseImage, POSE_INFO, footPos, height, isUpGravity, false);
+		else if (graAnim)
+			// 重力変更時アニメーション
 			DrawSideSprite(graChangeImage[graAnimCount], GRA_CHANGE_INFO, footPos, height, isUpGravity, faceLeft);
 		else if (model.IsCrouched())
+			// しゃがみ時
 			DrawSideSprite(crouchImage, CROUCH_INFO, footPos, height, isUpGravity, faceLeft);
 		else if (model.IsOnGround())
+			// ジャンプ(空中にいるとき)
 			DrawSideSprite(walkImageSide[walkAnim], WALK_SIDE_INFO, footPos, height, isUpGravity, faceLeft);
 		else
+			// それ以外（立ち、歩き、ダッシュ）
 			DrawSideSprite(jumpImageSide, JUMP_SIDE_INFO, footPos, height, isUpGravity, faceLeft);
 
 		if (model.IsOffScreen())
@@ -180,7 +189,7 @@ void VPlayer::Draw(const MPlayer& model, const Camera& camera) const
 //		DrawSideSprite(image, JUMP_SIDE_INFO, footPos, height, isUpGravity, faceLeft);
 	}
 
-	DrawFormatString(20, 45, GetColor(255, 255, 255), "%f", pos.z);
+//	DrawFormatString(20, 45, GetColor(255, 255, 255), "%f", pos.z);
 }
 
 void VPlayer::DrawSideSprite(int handle, const SideSpriteInfo& info, FloatXY footPos,

@@ -1,6 +1,7 @@
 #include "SceneEnd.h"
 #include "SceneInclude.h"
 #include "SceneTitle.h"
+#include "SceneMainMenu.h"
 
 SceneEnd::SceneEnd(PlayerState r)
 	:result(r)
@@ -10,31 +11,29 @@ SceneEnd::SceneEnd(PlayerState r)
 
 SCENE_ENTER(SceneEnd)
 {
+	switch (result)
+	{
+	case PlayerState::Clear:
+		image = LoadGraph("Data/image/BG/clear.jpg");
+		break;
 
+	case PlayerState::Dead:
+		image = LoadGraph("Data/image/BG/failed.jpg");
+		break;
+	}
 }
 
 SCENE_UPDATE(SceneEnd)
 {
-	if (key->Push(TAB))
+	if (key->Push(SPACE))
 	{
-		manager->ChangeState(std::make_unique<SceneTitle>());
+		manager->ChangeState(std::make_unique<SceneMainMenu>());
 	}
 }
 
 SCENE_DRAW(SceneEnd)
 {
-	switch (result)
-	{
-	case PlayerState::Clear:
-		DrawCenterString(SCREEN_CENTER_W, SCREEN_CENTER_H, "!!CLEAR!!", GetColor(255, 255, 0), 100);
-		break;
-
-	case PlayerState::Dead:
-		DrawCenterString(SCREEN_CENTER_W, SCREEN_CENTER_H, "FAILED...", GetColor(0, 0, 255), 100);
-		break;
-	default:
-		DrawCenterString(SCREEN_CENTER_W, SCREEN_CENTER_H, "END", GetColor(255,255,255), 100);
-	}
+	DrawExtendGraphF(0.0f, 0.0f, SCREEN_W, SCREEN_H, image, TRUE);
 }
 
 SCENE_EXIT(SceneEnd)

@@ -6,6 +6,7 @@
 class SceneEnd :  public SceneBase
 {
 	PlayerState result;
+	int image;
 
 public:
 	SceneEnd(PlayerState r);

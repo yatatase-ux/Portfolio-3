@@ -26,5 +26,16 @@ public:
 	PlayerState GetState() const { return model.GetState(); }
 	FloatXYZ    GetPos()   const { return model.GetPos(); }
 
-	void Clear();
+	// ゴールの演出を始める(慣性をなくす)
+	void StartClear() { model.SetNoInertia(true); }
+
+	// 自動で動かす(walk が true なら右へ歩く、false ならその場に止まる)
+	// 重力・当たり判定・アニメーションは、いつもの Update をそのまま使う
+	void AutoWalk(bool walk);
+
+	// ポーズの絵にする
+	void StartPose() { view.SetPose(true); }
+
+	// 演出の段階を進めるために、SceneInGame が聞く
+	bool IsOnGround() const { return model.IsOnGround(); }
 };

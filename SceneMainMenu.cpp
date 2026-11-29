@@ -77,7 +77,7 @@ SCENE_UPDATE(SceneMainMenu)
 
 	if (!isMove)
 	{
-		if (key->Push(TAB))
+		if (key->Push(SPACE))
 		{
 			const std::string stageNum = "Stage" + std::to_string(currentSelectStage);
 			manager->ChangeState(std::make_unique<SceneInGame>(stageNum));
@@ -88,6 +88,7 @@ SCENE_UPDATE(SceneMainMenu)
 SCENE_DRAW(SceneMainMenu)
 {
 	DrawExtendGraph(0, 0, SCREEN_W, SCREEN_H, BG, TRUE);
+//	DrawFillBox(0, 0, SCREEN_W, SCREEN_H, GetColor(0, 0, 0));
 
 	for (int i = 0; i < stageMax; i++)
 	{

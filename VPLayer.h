@@ -22,12 +22,13 @@ struct TopSpriteInfo
 };
 
 // 画像ごとの情報
-static constexpr SideSpriteInfo WALK_SIDE_INFO = { 67.0f, 390.0f };
-static constexpr SideSpriteInfo JUMP_SIDE_INFO = { 25.0f, 472.0f };
-static constexpr SideSpriteInfo CROUCH_INFO = { 59.0f, 366.0f };
-static constexpr SideSpriteInfo GRA_CHANGE_INFO = { 20.0f, 360.0f };
-static constexpr TopSpriteInfo  WALK_TOP_INFO = { 240.0f, 233.0f, 300.0f };
-static constexpr TopSpriteInfo  JUMP_TOP_INFO = { 99.0f, 100.0f, 200.0f };
+static constexpr SideSpriteInfo WALK_SIDE_INFO = { 67.0f, 390.0f };			// 横：歩行・ダッシュ
+static constexpr SideSpriteInfo JUMP_SIDE_INFO = { 25.0f, 472.0f };			// 横：ジャンプ
+static constexpr SideSpriteInfo CROUCH_INFO = { 59.0f, 366.0f };			// 横：しゃがみ
+static constexpr SideSpriteInfo GRA_CHANGE_INFO = { 20.0f, 360.0f };		// 重力変更時
+static constexpr SideSpriteInfo POSE_INFO = { 40.0f, 1450.0f };				// 横：クリア時ポーズ
+static constexpr TopSpriteInfo  WALK_TOP_INFO = { 240.0f, 233.0f, 300.0f };	// 縦：歩き・ダッシュ
+static constexpr TopSpriteInfo  JUMP_TOP_INFO = { 99.0f, 100.0f, 200.0f };	// 縦：ジャンプ
 
 // 何フレームごとに、歩きのコマを1つ進めるか(大きいほどゆっくり)
 static constexpr int DASH_ANIM_INTERVAL = 5;    // ダッシュ:今までと同じ速さ
@@ -43,6 +44,7 @@ class VPlayer
 	int jumpImageSide;
 	int jumpImageTop;
 	int crouchImage;
+	int  poseImage;         // ゴールしたときのポーズの絵
 
 	// ---- アニメーション(見た目だけの状態) ----
 	int  walkAnim = 0;       // 歩きのコマ
@@ -50,6 +52,8 @@ class VPlayer
 	bool graAnim = false;    // 重力切り替えのアニメーション中か
 	int  graAnimCount = 0;   // 重力切り替えのコマ
 	GravityDir prevGravity;  // 前のフレームの重力(切り替わったことに気づくため)
+
+	bool isPose = false;    // ポーズ中か
 
 public:
 	VPlayer(GravityDir startGravity);
@@ -60,6 +64,9 @@ public:
 
 	// モデルを読んで描く
 	void Draw(const MPlayer& model, const Camera& camera) const;
+
+	// ポーズの絵にするか(ゴールの演出で使う)
+	void SetPose(bool b) { isPose = b; }
 
 private:
 	void DrawSideSprite(int handle, const SideSpriteInfo& info, FloatXY footPos,

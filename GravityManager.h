@@ -34,6 +34,8 @@ public:
 	bool IsChangeGravity() { return isChangeGravity; };
 	GravityDir GetCurrentGravity() { return gravity; };
 
+	bool ClearChange();
+
 private:
 	bool CanSwitch() const;				// ¡AØ‚è‘Ö‚¦‚ç‚ê‚é‚©
 	void ApplySwitch(GravityDir next);	// ÀÛ‚ÉØ‚è‘Ö‚¦‚é

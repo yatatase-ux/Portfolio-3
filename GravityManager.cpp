@@ -79,3 +79,11 @@ void GravityManager::ApplySwitch(GravityDir next)
 	// 使い切ったら受付は閉じる(あとはクールダウンが終わるのを待つ)
 	comboTimer = (remainingSwitches > 0) ? COMBO_WINDOW : 0;
 }
+
+bool GravityManager::ClearChange()
+{
+	if (gravity != GravityDir::Back) return false;
+
+	ApplySwitch(GravityDir::Down);
+	return true;
+}

@@ -63,6 +63,8 @@ class MPlayer
 	PlayerState state;          // 生きている・ミス・クリア
 	bool isOffScreen;           // 画面の外にいるか
 
+	bool noInertia = false;   // true なら、横の動きに慣性をつけない(ゴール後の自動歩行用)
+
 public:
 	MPlayer(Stage& arg_stage, GravityDir gra);
 
@@ -88,6 +90,9 @@ public:
 
 	// 見下ろしで、今の位置の下に床があるか(影を描くかどうかに使う)
 	bool IsOverFloor() const;
+
+	// 慣性のあり・なしを切り替える(ゴールしたら true にする)
+	void SetNoInertia(bool b) { noInertia = b; }
 
 private:
 	FloatXYZ Move(const PlayerInput& in);
